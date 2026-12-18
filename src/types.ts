@@ -1,0 +1,11 @@
+export interface Product{id:number;sku:string;name:string;category:string;stock:number;reorderLevel:number;price:number;cost:number}
+export interface Customer{id:number;name:string;email:string;phone:string;city:string}
+export interface Supplier{id:number;name:string;contact:string;category:string}
+export interface OrderItem{productId:number;qty:number;price:number}
+export interface Order{id:number;customerId:number;date:string;items:OrderItem[];subtotal:number;tax:number;total:number;status:'Pending'|'Paid'|'Delivered'}
+export interface Invoice{id:string;orderId:number;date:string;amount:number;status:'Paid'|'Unpaid'|'Overdue'}
+export interface Employee{id:number;name:string;role:string;department:string;status:string;email?:string;phone?:string}
+export interface PurchaseOrder{id:string;supplierId:number;productId:number;qty:number;unitCost:number;total:number;date:string;status:'Pending'|'Received'|'Cancelled'}
+export interface Expense{id:string;date:string;description:string;amount:number;category:string}
+export interface DB{products:Product[];customers:Customer[];suppliers:Supplier[];orders:Order[];invoices:Invoice[];employees:Employee[];purchaseOrders:PurchaseOrder[];expenses:Expense[];settings:{companyName:string;currency:string;taxRate:number}}
+export type OrderStatus=Order['status']
