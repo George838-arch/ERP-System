@@ -2,6 +2,7 @@ import {BrowserRouter,Routes,Route,Navigate} from 'react-router-dom';import {ERP
 import Login from './pages/Login';import Dashboard from './pages/Dashboard';import Inventory from './pages/Inventory'
 import {SalesList,NewOrder,OrderDetail} from './pages/Sales';import {Customers,CustomerDetail} from './pages/Customers'
 import Purchasing from './pages/Purchasing';import Finance from './pages/Finance';import HR from './pages/HR';import Reports from './pages/Reports';import Settings from './pages/Settings'
+import { Analytics } from '@vercel/analytics/react';
 function Protected({children}:{children:React.ReactNode}){return localStorage.getItem('minierp_session')?<>{children}</>:<Navigate to="/" replace/>}
 function LoginGuard(){return <Login/>}
 export default function App(){return <ERPProvider><BrowserRouter><Routes>
@@ -14,4 +15,4 @@ export default function App(){return <ERPProvider><BrowserRouter><Routes>
  <Route path="/reports" element={<Reports/>}/><Route path="/settings" element={<Settings/>}/>
 </Route>
 <Route path="*" element={<Navigate to="/" replace/>}/>
-</Routes></BrowserRouter></ERPProvider>}
+</Routes><Analytics /></BrowserRouter></ERPProvider>}
